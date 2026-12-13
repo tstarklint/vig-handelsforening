@@ -53,7 +53,7 @@ for(let i=firms.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[firms[i
 let cat=0,alpha=false,map=false
 const tile=(f,n=0)=>{
  let pic=f.images[n],a=f.name.split(/[ /-]+/).filter(w=>w!=='&').slice(0,3),initials=a.length===1?a[0].slice(0,2):a.map(w=>w[0]).join('')
- return '<span class="cover" style="--tile:'+['#FFDA53','#173CB8','#24754A','#D5EBA9'][f.i%4]+';--type:'+([1,2].includes(f.i%4)?'#F8F6EE':'#173CB8')+'">'+(pic?'<img loading="lazy" alt="" class="'+(f.pg==20?'ce ce'+n:'')+'" src="'+(typeof pic==='number'?'medlemmer/'+pic+'.jpg':pic)+'">':'<b aria-hidden="true">'+initials.toUpperCase()+'</b>')+'</span>'
+ return '<span class="cover" style="--tile:'+(f.i%2?'var(--ink)':'var(--spring)')+';--type:'+(f.i%2?'var(--paper)':'var(--ink)')+'">'+(pic?'<img loading="lazy" alt="" class="'+(f.pg==20?'ce ce'+n:'')+'" src="'+(typeof pic==='number'?'medlemmer/'+pic+'.jpg':pic)+'">':'<b aria-hidden="true">'+initials.toUpperCase()+'</b>')+'</span>'
 }
 function show(f){
  if(!f)return
