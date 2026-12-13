@@ -1,30 +1,30 @@
 <!doctype html><html lang=da><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Vig Handelsforening · Sammen om Vig</title>
 <style>
-*{box-sizing:border-box}body{margin:0;--ink:#103d39;--paper:#fcf5e4;--hot:#ffb664;background:var(--paper);color:var(--ink);font:17px Arial,sans-serif}a,button{color:inherit;text-decoration:none;cursor:pointer}button,input{font:inherit;background:none;border:0}header,nav,footer,.logo,.controls,.switch{display:flex;align-items:center;gap:2vw}header{position:absolute;width:100%;padding:24px 5%;justify-content:space-between;z-index:3;font-size:15px;font-weight:bold}.logo{gap:10px;font-size:14px;letter-spacing:-.4px}.logo b{font:bold 42px Arial;letter-spacing:-4px}nav a:hover,p a:hover{text-decoration:underline}.pill{display:inline-flex;align-items:center;gap:25px;padding:15px 23px;border-radius:40px;background:var(--ink);color:var(--paper);font:bold 15px Arial;transition:.3s}.pill:hover{transform:translateY(-4px);box-shadow:0 6px 0 var(--hot)}#burger{display:none}
-main{position:relative;overflow:hidden;height:max(760px,100svh);background:linear-gradient(#a6d9d4,#ffdfb4 56%,#ffa774)}#art{position:absolute;width:100%;height:100%;bottom:0;left:0}#sun,#birds{transition:transform 1s ease-out}#birds{animation:fly 22s alternate infinite linear}@keyframes fly{to{translate:125px -38px}}.intro{position:absolute;top:17%;left:6%;width:88%;pointer-events:none}.intro a{pointer-events:auto}small,label{font:bold 12px Arial;letter-spacing:2px;text-transform:uppercase}h1,h2{font:normal clamp(60px,8.2vw,150px)/.93 Georgia;letter-spacing:-.064em;margin:22px 0 32px}h1 i{display:block}h1{font-size:min(8.5vw,13vh)}.controls{position:absolute;bottom:80px;left:6%;color:white;font-size:14px;gap:12px}.controls button{border:1px solid;border-radius:50%;width:46px;height:46px;font-size:23px}.controls button:hover{background:#ffffff44}.switch{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#fffaf0;color:#182b28;border-radius:40px;padding:5px;gap:2px;box-shadow:0 4px 28px #0003;z-index:6}.switch a{padding:11px 18px;font:bold 13px Arial;border-radius:35px;white-space:nowrap}.switch a:hover{background:#eedfcc}.switch .on{background:#172f2c;color:white}
+*{box-sizing:border-box}body{margin:0;--ink:#103d39;--paper:#fcf5e4;--hot:#ffb664;background:var(--paper);color:var(--ink);font:17px Arial,sans-serif}a,button{color:inherit;text-decoration:none;cursor:pointer}button,input{font:inherit;background:none;border:0}header,nav,footer,.logo,.switch{display:flex;align-items:center;gap:2vw}header{position:absolute;width:100%;padding:24px 5%;justify-content:space-between;z-index:3;font-size:15px;font-weight:bold}.logo{gap:10px;font-size:14px;letter-spacing:-.4px}.logo b{font:bold 42px Arial;letter-spacing:-4px}nav a:hover,p a:hover{text-decoration:underline}.pill{display:inline-flex;align-items:center;gap:25px;padding:15px 23px;border-radius:40px;background:var(--ink);color:var(--paper);font:bold 15px Arial;transition:.3s}.pill:hover{transform:translateY(-4px);box-shadow:0 6px 0 var(--hot)}#burger{display:none}
+main{position:relative;overflow:hidden;height:max(760px,100svh);background:linear-gradient(#a6d9d4,#ffdfb4 56%,#ffa774)}#art{position:absolute;width:100%;height:100%;bottom:0;left:0}#sun,#birds{transition:transform 1s ease-out}#birds{animation:fly 22s alternate infinite linear}@keyframes fly{to{translate:125px -38px}}.intro{position:absolute;top:17%;left:6%;width:88%;pointer-events:none}.intro a{pointer-events:auto}small,label{font:bold 12px Arial;letter-spacing:2px;text-transform:uppercase}h1,h2{font:normal clamp(60px,8.2vw,150px)/.93 Georgia;letter-spacing:-.064em;margin:22px 0 32px}h1 i{display:block}h1{font-size:min(8.5vw,13vh)}.switch{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#fffaf0;color:#182b28;border-radius:40px;padding:5px;gap:2px;box-shadow:0 4px 28px #0003;z-index:6}.switch a{padding:11px 18px;font:bold 13px Arial;border-radius:35px;white-space:nowrap}.switch a:hover{background:#eedfcc}.switch .on{background:#172f2c;color:white}
 section{padding:8vw 6%;border-top:1px solid;display:grid;grid-template-columns:30% 1fr;gap:2vw}h2{font-size:clamp(48px,6vw,112px);margin-top:0}p{line-height:1.55;max-width:640px}details{border-top:1px solid;padding:19px 0}summary{cursor:pointer;list-style:none;font-size:22px}summary:after{content:'+';float:right}details[open] summary:after{content:'−'}details[open] p,.intro{animation:rise .55s both}@keyframes rise{from{opacity:0;transform:translateY(25px)}}.board-role{display:block;font:14px Arial;margin-top:5px}.board-avatar,.board-chevron{display:none}.board-identity{display:inline-block;width:90%}p a{text-decoration:underline}input{width:100%;padding:15px;border:1px solid;color:inherit;margin:18px 0}input::placeholder{color:inherit}#liv,footer{background:var(--ink);color:var(--paper)}#guide{background:var(--paper);color:var(--ink)}#join{background:var(--hot)}footer{padding:40px 6% 110px;justify-content:space-between}
-.b{--ink:#173CB8;--paper:#F8F6EE;--spring:#D5EBA9;--hot:var(--spring);--text:#172640}.b main{background:var(--spring)}.b #art{clip-path:circle(22vw at 73% 53%);background:#ff7454;transition:clip-path .6s}.b #art:hover{clip-path:circle(26vw at 73% 53%)}.b h1,.b h2{font-family:Arial;font-weight:1000;text-transform:uppercase;letter-spacing:-.09em}.b h1{font-size:min(12vw,18vh);line-height:.8}.b .intro{top:22%}.b .controls,.c .controls{color:var(--ink)}.b section{display:block}.b h2{margin-top:35px}.b details:hover{padding-left:12px}.b details{transition:.3s}
+.b{--ink:#173CB8;--paper:#F8F6EE;--spring:#D5EBA9;--hot:var(--spring);--text:#172640}.b main{background:var(--spring)}.b #art{clip-path:circle(22vw at 73% 53%);background:#ff7454;transition:clip-path .6s}.b #art:hover{clip-path:circle(26vw at 73% 53%)}.b h1,.b h2{font-family:Arial;font-weight:1000;text-transform:uppercase;letter-spacing:-.09em}.b h1{font-size:min(12vw,18vh);line-height:.8}.b .intro{top:22%}.b section{display:block}.b h2{margin-top:35px}.b details:hover{padding-left:12px}.b details{transition:.3s}
 .c{--ink:#672334;--paper:#f6f1e4;--hot:#dfdcb9;font-family:Georgia}.c main{background:var(--paper)}.c #art{width:46%;left:49%;bottom:10%;height:75%;background:linear-gradient(#b1c8b9,#fbd7ae);border-radius:48% 48% 0 0;filter:sepia(.32)}.c .intro{top:25%;width:42%}.c h1{font-size:min(7vw,12vh)}.c section{grid-template-columns:20% 1fr}.c summary{font-size:29px}
 @media(max-width:950px){#burger{display:block}nav{display:none}nav.open{display:grid;position:absolute;top:78px;background:var(--paper);padding:24px;right:5%;gap:22px}header{padding:14px 5%}header .pill{display:none}section,.c section{display:block;padding:65px 6%}h2{margin-top:24px}}
-@media(max-width:680px){main{height:max(740px,100svh)}.intro,.b .intro,.c .intro{top:14%;width:90%}h1,.c h1{font-size:12vw;margin:16px 0 22px}.b h1{font-size:15vw}.switch a{padding:11px 10px;font-size:12px}.b #art,.b #art:hover,.c #art{left:6%;width:88%;height:37%;bottom:18%;clip-path:none;border-radius:50% 50% 0 0}.b #art,.b #art:hover{border-radius:120px}.controls{bottom:76px}.controls button{width:38px;height:38px}small{font-size:10px}.logo b{font-size:36px}footer{flex-wrap:wrap}}
+@media(max-width:680px){main{height:max(740px,100svh)}.intro,.b .intro,.c .intro{top:14%;width:90%}h1,.c h1{font-size:12vw;margin:16px 0 22px}.b h1{font-size:15vw}.switch a{padding:11px 10px;font-size:12px}.b #art,.b #art:hover,.c #art{left:6%;width:88%;height:37%;bottom:18%;clip-path:none;border-radius:50% 50% 0 0}.b #art,.b #art:hover{border-radius:120px}small{font-size:10px}.logo b{font-size:36px}footer{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.a .controls{background:#103d39e8;padding:6px 16px 6px 6px;border-radius:60px}.a .controls button{background:#103d39}@media(max-width:680px){.a #birds{translate:0 150px;animation:none}.b h1{font-size:14vw}}@media(min-width:681px){.b h1{font-size:min(10vw,16vh)}} 
+@media(max-width:680px){.a #birds{translate:0 150px;animation:none}.b h1{font-size:14vw}}@media(min-width:681px){.b h1{font-size:min(10vw,16vh)}} 
 .mobile{display:none}.b #join{display:grid;grid-template-columns:40% 1fr;gap:6%}.b #join h2{font-size:clamp(54px,8vw,140px)}form{background:var(--paper);padding:clamp(20px,4vw,70px);min-width:0}form p{font-size:15px}select,textarea,form input{background:transparent;color:inherit;font:17px Arial;border:1.5px solid;border-radius:8px;width:100%;margin:8px 0 16px;padding:12px}label{display:block;letter-spacing:1px}.pair,.books{display:grid;grid-template-columns:1fr 1fr;gap:16px}.books{max-width:780px;margin:50px 0;gap:5vw}.books img{width:100%;display:block;transition:.4s}.books img:hover{transform:rotate(-4deg) translateY(-10px)}.books button{padding:0;text-decoration:underline}.books a{display:inline-block;margin:10px 0 0 14px;text-decoration:underline}.next{background:var(--ink);color:var(--paper);padding:5vw}.next h3{font-size:clamp(28px,4vw,72px);letter-spacing:-.05em;margin:18px 0}dialog{border:none;padding:10px;background:#F8F6EE;color:#173CB8;max-height:96dvh}dialog::backdrop{background:#172640dd}dialog div{display:flex;align-items:center;justify-content:space-between;font-size:15px}dialog button{padding:12px}button:disabled{opacity:.35}#sheet{max-width:86vw;max-height:82dvh;display:block;margin:auto}body:has(dialog[open]){overflow:hidden}.b #art{transform-origin:73% 53%}.b #art:hover{rotate:3deg}.b #art{transition:rotate .6s,clip-path .6s}.b h1 i{display:block;transition:letter-spacing .5s}.b main:hover h1 i{letter-spacing:-.07em}
 @media(max-width:950px){.mobile{display:block}.b #join{display:block}.books a{display:block;margin:10px 0}.books h3{font-size:16px}nav.open{z-index:5;gap:22px}}@media(max-width:540px){.pair{display:block}.b main:hover h1 i{letter-spacing:-.09em}form p{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.b #art:hover{rotate:0deg}.b main:hover h1 i{letter-spacing:-.09em}}
-.b .intro{top:18%}.b .intro h1{font-size:min(7.05vw,11vh);line-height:.89;letter-spacing:-.08em;margin:26px 0}.b main:hover h1 i{letter-spacing:-.08em}.b .intro p{max-width:min(43vw,555px);font-size:clamp(17px,1.52vw,25px);line-height:1.32;margin-bottom:28px}.also{display:inline-block;font-size:15px;font-weight:bold;margin-left:20px;text-decoration:underline;text-underline-offset:5px}.b #art{clip-path:circle(19vw at 78% 53%)}.b #art:hover{clip-path:circle(22vw at 78% 53%)}.b .controls{bottom:5%}
+.b .intro{top:18%}.b .intro h1{font-size:min(7.05vw,11vh);line-height:.89;letter-spacing:-.08em;margin:26px 0}.b main:hover h1 i{letter-spacing:-.08em}.b .intro p{max-width:min(43vw,555px);font-size:clamp(17px,1.52vw,25px);line-height:1.32;margin-bottom:28px}.also{display:inline-block;font-size:15px;font-weight:bold;margin-left:20px;text-decoration:underline;text-underline-offset:5px}.b #art{clip-path:circle(19vw at 78% 53%)}.b #art:hover{clip-path:circle(22vw at 78% 53%)}
 .voice,.high{display:grid;grid-template-columns:1.6fr 1fr;gap:6%;align-items:center}.voice figure{margin:0}.voice img{width:100%;mix-blend-mode:multiply;display:block}.voice figure{background:#B9C5E7;background:color-mix(in srgb,var(--ink) 28%,var(--paper));border-radius:50% 50% 0 0;overflow:hidden;isolation:isolate;transform:rotate(3deg)}figcaption{padding:18px 22px;background:var(--ink);color:white;line-height:1.45}blockquote,.high h3,#calendar h3{margin:30px 0;font:bold clamp(42px,5.6vw,104px)/.97 Arial;letter-spacing:-.065em}.voice p,#fordele>p,#liv>p{font-size:clamp(18px,1.55vw,26px)}#fordele{background:var(--spring);color:var(--ink)}#benefits{margin:45px 0}#benefits summary{font-weight:bold;font-size:clamp(21px,3vw,54px);letter-spacing:-.05em}#benefits small{margin-right:3vw}#numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin:4vw 0 7vw}#numbers b{display:block;color:var(--hot);font:bold 12vw/.98 Arial;letter-spacing:-.09em}.high{background:var(--paper);color:var(--ink);gap:0;grid-template-columns:1fr 1fr}.high img{width:100%;height:100%;object-fit:cover}.high>div{padding:4vw}.high h3{font-size:clamp(34px,4vw,82px)}#calendar{padding-top:5vw}#calendar select{background:var(--paper);color:var(--ink)}#months{display:flex;flex-wrap:wrap;gap:7px}#months button{border:1px solid;border-radius:30px;padding:9px 14px}#months button[aria-pressed=true],#months button:hover,#rows .pill{background:var(--hot);color:var(--ink)}#rows summary{display:flex;align-items:center;gap:2vw;font-weight:bold}#rows summary:after{margin-left:auto}#rows time{min-width:24%;font-size:16px;color:var(--hot)}#rows summary span{flex:1}#rows em{font:13px Arial}#rows .pill{font-size:14px}#rows{max-height:70vh;overflow:auto;scrollbar-color:var(--spring) transparent;padding-right:10px}#rows details:hover{padding-left:0}#rows summary:focus-visible{outline-offset:-2px}
 @media(max-width:1100px){header nav{gap:1vw}header{font-size:13px}.b .intro p{max-width:52vw}}
-@media(max-width:760px){.b main{height:max(850px,103svh)}.b .intro{top:12%;width:89%}.b .intro h1{font-size:10.4vw;margin:20px 0}.b .intro p{max-width:100%;font-size:17px;margin:18px 0}.b #art,.b #art:hover{clip-path:none;height:32%;bottom:12%;left:6%;width:88%;background:#ff7454;border-radius:150px}.b .controls{bottom:4%}.also{margin:15px 0 0 10px}.voice,.high{display:block}.voice figure{width:74%;max-width:340px;margin:36px auto 10px}.high img{height:230px}.high>div{padding:24px}#numbers{font-size:13px;margin:34px 0;gap:10px;overflow-wrap:anywhere}#numbers b{font-size:16vw}#calendar .pair{display:block}#months button{padding:8px 11px}#rows summary{font-size:18px;flex-wrap:wrap}#rows time{width:100%}#rows em{font-size:11px}#rows summary span{min-width:60%}#benefits summary{font-size:20px}.b #join h2{margin-bottom:20px}}
+@media(max-width:760px){.b main{height:max(850px,103svh)}.b .intro{top:12%;width:89%}.b .intro h1{font-size:10.4vw;margin:20px 0}.b .intro p{max-width:100%;font-size:17px;margin:18px 0}.b #art,.b #art:hover{clip-path:none;height:32%;bottom:12%;left:6%;width:88%;background:#ff7454;border-radius:150px}.also{margin:15px 0 0 10px}.voice,.high{display:block}.voice figure{width:74%;max-width:340px;margin:36px auto 10px}.high img{height:230px}.high>div{padding:24px}#numbers{font-size:13px;margin:34px 0;gap:10px;overflow-wrap:anywhere}#numbers b{font-size:16vw}#calendar .pair{display:block}#months button{padding:8px 11px}#rows summary{font-size:18px;flex-wrap:wrap}#rows time{width:100%}#rows em{font-size:11px}#rows summary span{min-width:60%}#benefits summary{font-size:20px}.b #join h2{margin-bottom:20px}}
 @media(min-width:541px) and (max-width:760px){.b main{min-height:970px}}
 @media(max-width:420px){.also{display:block;margin-left:0}.b main{min-height:900px}}
 @media(max-width:380px){section,footer{overflow-wrap:anywhere;overflow-x:clip}.pill{white-space:normal;gap:8px;padding:14px 15px}.b .intro h1{font-size:10vw}.b .intro p{font-size:16px}#benefits summary{font-size:18px}}@media(min-width:761px) and (max-width:950px){.b #art{clip-path:circle(22vw at 75% 65%)}}@media(min-width:951px){.b .intro h1{font-size:min(6.7vw,10.5vh)}} .summer{position:absolute;width:min(36.5vw,73vh);aspect-ratio:1;right:3%;top:51%;transform:translateY(-50%);border-radius:50%;overflow:hidden}.summer img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}.summer:hover img{transform:scale(1.05)}@media(max-width:760px){.summer{width:min(82vw,330px);top:auto;bottom:10%;right:50%;transform:translateX(50%)}}@media(prefers-reduced-motion:reduce){.summer:hover img{transform:none}}</style><link rel="stylesheet" href="folk.css?v=22">
 <style>
 @media(max-width:760px){
 .b main{display:flex;flex-direction:column;height:auto;min-height:0;padding:94px 6% 25px;gap:24px}
-.b main .intro,.b main .controls,.b main .summer{position:static;transform:none;width:100%}
+.b main .intro,.b main .summer{position:static;transform:none;width:100%}
 .b main .summer{order:1;width:min(56vw,240px);align-self:center;flex:none}
-.b main .controls{order:2}
+
 .b main .intro h1{font-size:min(10.4vw,56px)}
 }
 .seek .queryBox{display:grid;align-items:center;position:relative}
@@ -71,8 +71,8 @@ form,.high,.recruit,.next{border-radius:24px}
  .b main{padding:101px 6% 23px;gap:26px}
  .b main .summer{width:min(48vw,198px)}
  .b main #cta{font-size:15px;min-height:46px;padding:12px 24px}
- .b main .controls{justify-content:center;gap:12px;font-size:12px}
- .controls button{width:38px;height:38px;font-size:18px}
+
+
 }
 .scroll-cue{position:absolute;bottom:5%;left:calc(50% - 24px);width:48px;height:48px;display:grid;place-items:center;color:var(--ink);border-radius:50%}
 .scroll-cue:focus-visible{outline:2px solid currentColor}
@@ -82,18 +82,18 @@ form,.high,.recruit,.next{border-radius:24px}
  @keyframes invite-scroll{0%,60%,100%{transform:translateY(-2px)}30%{transform:translateY(5px)}}
 }
 @media(max-width:760px){
- .b main .controls{justify-content:flex-start;min-height:48px;padding-right:52px}
- .scroll-cue{left:auto;right:5%;bottom:23px}
+
+ .scroll-cue{position:static;order:2;align-self:center}
 }
 @media(max-width:760px) and (max-height:740px){
  .b main{padding-block:85px 12px;gap:14px}
  .b main .summer{width:clamp(94px,calc(100svh - 515px),174px)}
  .b main .intro h1{margin:12px 0}
  .b main .intro p{margin-bottom:15px}
- .scroll-cue{bottom:12px}
+ 
 }
 @media(min-width:761px) and (max-height:760px){
- .scroll-cue{left:auto;right:5%;bottom:max(16px,calc(760px - 100svh + 14px))}
+ .scroll-cue{bottom:max(16px,calc(760px - 100svh + 14px))}
 }
 </style><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="vig-blue" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
@@ -104,7 +104,7 @@ form,.high,.recruit,.next{border-radius:24px}
 <filter id="vig-white" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
 <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1.32 0 0 1.29 0"/>
 </filter></defs></svg><header><a class=logo href="#top"><img width="160" height="160" src="vig-logo.png" alt="Vig Handelsforening – til forsiden"></a><nav><a href="#om">Hvem er vi?</a><a href="#fordele">Medlemskab</a><a href="#liv">Det sker i Vig</a><a href="#folk">Medlemmer</a><a href="#guide">Turistguiden</a><a href="#board">Bestyrelsen</a><a href="#join" data-topic=2>Kontakt</a><a class=mobile href="#join">Bliv medlem ↗</a></nav><a class=pill href="#join">Bliv medlem ↗</a><button id=burger aria-expanded=false>Menu ☰</button></header>
-<main id=top><div class="summer"><img fetchpriority="high" src="sommer-under-traeerne.webp" alt="Festivalgæster i græsset under de grønne træer i Vig"></div><div class=intro><small id=kicker></small><h1></h1><p id=lead></p><a id=cta href="#join" class=pill></a></div><div class=controls><button aria-label=Forrige onclick="show(-1)">←</button><button aria-label=Næste onclick="show(1)">→</button><span id=count aria-live=polite></span></div><a class="scroll-cue" href="#om" aria-label="Rul ned til Hvem er vi"><svg width="26" height="32" viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3v25M3 18l10 10 10-10"/></svg></a></main>
+<main id=top><div class="summer"><img fetchpriority="high" src="sommer-under-traeerne.webp" alt="Festivalgæster i græsset under de grønne træer i Vig"></div><div class=intro><small id=kicker>Vig Handelsforening · Odsherred</small><h1 aria-label="Et levende lokalsamfund skabes sammen.">Et levende<br>lokalsamfund<i class="together" aria-hidden="true">skabes sammen.</i></h1><p id=lead>Når flere vælger lokale virksomheder, giver det arbejde i Vig. Som medlem får du et netværk og en stemme i det, vi gør for byen.</p><a id=cta href="#join" class=pill>Bliv medlem ↓</a></div><a class="scroll-cue" href="#om" aria-label="Rul ned til Hvem er vi"><svg width="26" height="32" viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3v25M3 18l10 10 10-10"/></svg></a></main>
 <section id=om><small>01 / Hvem er vi?</small>
 <div class=voice><div><blockquote>“For en levende by kommer ikke af sig selv.”</blockquote>
 <p>Det kræver, at vi bakker op om hinanden, bruger vores lokale butikker og virksomheder og støtter de mange gode initiativer, der bliver taget.</p>
@@ -173,12 +173,12 @@ document.querySelector('.scroll-cue').addEventListener('click',event=>{
  section.focus({preventScroll:true})
  section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 })
-let heroPlayed=false,stopTyping=()=>{}
+
 function typeHero(line){
  const phrases=['begynder med dig.','kræver handling.','skabes sammen.']
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- if(heroPlayed||reduced.matches)return
- heroPlayed=true
+ if(reduced.matches)return
+
  let timer,phase=0,count=0,erase=false
  function fit(){
   const box=line.parentElement.getBoundingClientRect()
@@ -196,7 +196,7 @@ function typeHero(line){
   line.textContent=phrases[2]
   window.removeEventListener('resize',fit)
   reduced.removeEventListener('change',finish)
-  stopTyping=()=>{}
+
  }
  function tick(){
   const phrase=phrases[phase]
@@ -215,7 +215,7 @@ function typeHero(line){
   }
   timer=setTimeout(tick,delay)
  }
- stopTyping=finish
+
  window.addEventListener('resize',fit)
  reduced.addEventListener('change',finish)
  line.classList.add('typing')
@@ -223,21 +223,5 @@ function typeHero(line){
  fit()
  timer=setTimeout(tick,380)
 }
-let slide=0
-function show(step){
-slide=(slide+step+3)%3
-let [k,h,l,id,desc]=[
-['Vig Handelsforening · Odsherred','Et levende<br>lokalsamfund<i class="together" aria-hidden="true">skabes sammen.</i>','Bliv medlem','join','Når flere vælger lokale virksomheder, giver det arbejde i Vig. Som medlem får du et netværk og en stemme i det, vi gør for byen.'],
-['Byliv · 2026','Mere liv.<i>Hele året.</i>','Se kalenderen','liv','Fra fastelavn i forsamlingshuset til nytårsløb ved Torvehallen. Gå på opdagelse i årets arrangementer.'],
-['Erhverv · Fællesskab','Mød de<i>lokale.</i>','Find en virksomhed','folk','Fra tømrere og mekanikere til gårdbutikker og caféer. Find medlemmer af Vig Handelsforening i hele Odsherred og omegn.']][slide]
-lead.textContent=desc
-kicker.textContent=k;$('h1').innerHTML=h;cta.textContent=l+' ↓';cta.href='#'+id;count.textContent='0'+(slide+1)+'   /   03     ·     '+['Byen','Bylivet','Erhvervslivet'][slide]
-stopTyping()
-if(!slide){
- $('h1').setAttribute('aria-label','Et levende lokalsamfund skabes sammen.')
- typeHero($('.together'))
-}else $('h1').removeAttribute('aria-label')
-if(step&&!matchMedia('(prefers-reduced-motion:reduce)').matches) $('.intro').animate([{opacity:.4,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:350})
-}
-show(0)
+typeHero($('.together'))
 </script><script src="kalender.js"></script><script src="folk.js?v=23"></script></html>
