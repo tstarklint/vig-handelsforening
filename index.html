@@ -33,16 +33,8 @@ section{padding:8vw 6%;border-top:1px solid;display:grid;grid-template-columns:3
 #searchHint b{font-weight:700;color:var(--ink);border-right:2px solid currentColor;padding-right:2px}
 #q:focus + #searchHint,#q:not(:placeholder-shown) + #searchHint{display:none}
 @media(max-width:660px){#searchHint{left:12px;margin-top:-6px;font-size:16px}}
-.b main .intro h1 i.together{white-space:nowrap;letter-spacing:inherit;position:relative;width:max-content}
-.together{padding-top:.13em}
-.together span{display:inline-block}
-.together .marked{position:relative;margin-left:.05em}
-.marked svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.marked path{fill:none;stroke:currentColor;stroke-width:clamp(1.25px,.15vw,2.4px);stroke-linecap:round;opacity:.82;vector-effect:non-scaling-stroke}
-@media(prefers-reduced-motion:no-preference){
- .marked path{stroke-dasharray:1 1;animation:pencil 1.18s cubic-bezier(.36,.1,.33,.98) .75s both}
- @keyframes pencil{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-}
+.b main .intro h1 i.together{white-space:pre;letter-spacing:inherit;height:.89em;transform-origin:left center;width:max-content;transition:none}
+.together.typing::after{content:"";display:inline-block;width:.035em;height:.72em;background:currentColor;margin-left:.11em;vertical-align:baseline}
 </style><header><a class=logo href="#top"><b>VIG</b> Handelsforening</a><nav><a href="#om">Hvem er vi?</a><a href="#fordele">Medlemskab</a><a href="#liv">Det sker i Vig</a><a href="#folk">Medlemmer</a><a href="#guide">Turistguiden</a><a href="#board">Bestyrelsen</a><a href="#join" data-topic=2>Kontakt</a><a class=mobile href="#join">Bliv medlem ↗</a></nav><a class=pill href="#join">Bliv medlem ↗</a><button id=burger aria-expanded=false>Menu ☰</button></header>
 <main id=top><div class="summer"><img fetchpriority="high" src="sommer-under-traeerne.webp" alt="Festivalgæster i græsset under de grønne træer i Vig"></div><div class=intro><small id=kicker></small><h1></h1><p id=lead></p><a id=cta href="#join" class=pill></a> <a class=also href="#join">Bliv medlem ↗</a></div><div class=controls><button aria-label=Forrige onclick="show(-1)">←</button><button aria-label=Næste onclick="show(1)">→</button><span id=count aria-live=polite></span></div></main>
 <section id=om><small>01 / Hvem er vi?</small>
@@ -99,15 +91,70 @@ contact.oninput=check;check()
 contact.onsubmit=async e=>{e.preventDefault();let data=new FormData(contact);data.set('_subject','Vig Handelsforening · '+topic.value);direct.href='mailto:t.starklint@gmail.com?subject='+encodeURIComponent(topic.value)+'&body='+encodeURIComponent([...data].filter(([k])=>!k.startsWith('_')).map(([k,v])=>k+': '+v).join('\n'));send.disabled=true;feedback.textContent='Sender …'
 try{let r=await fetch(contact.action,{method:'POST',headers:{Accept:'application/json'},body:data,signal:AbortSignal.timeout(18000)});let j=await r.json();if(!r.ok||String(j.success)!=='true'||/activat|confirm/i.test(j.message||''))throw Error();feedback.textContent='Tak! Din henvendelse er sendt til videresendelse.';contact.reset();check();company.required=true;company.parentElement.firstChild.textContent='Virksomhed';direct.href='mailto:t.starklint@gmail.com'}catch{feedback.textContent='Vi kunne ikke bekræfte afsendelsen. Brug mailadressen nedenfor for at åbne din besked i dit mailprogram.'}finally{send.disabled=false}}
 burger.onclick=()=>burger.setAttribute('aria-expanded',$('nav').classList.toggle('open'));$('nav').onclick=()=>{$('nav').classList.remove('open');burger.setAttribute('aria-expanded',false)}
+let heroPlayed=false,stopTyping=()=>{}
+function typeHero(line){
+ const phrases=['begynder med dig.','kræver handling.','skabes sammen.']
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ if(heroPlayed||reduced.matches)return
+ heroPlayed=true
+ let timer,phase=0,count=0,erase=false
+ function fit(){
+  const box=line.parentElement.getBoundingClientRect()
+  const photo=document.querySelector('.summer').getBoundingClientRect()
+  const target=window.innerWidth>760?Math.min(box.width,photo.left-box.left-18):box.width
+  const current=line.textContent
+  line.textContent=phrases[phase]
+  line.style.transform='scaleX('+Math.min(1,(target-3)/line.offsetWidth)+')'
+  line.textContent=current
+ }
+ function finish(){
+  clearTimeout(timer)
+  line.classList.remove('typing')
+  line.style.transform=''
+  line.textContent=phrases[2]
+  window.removeEventListener('resize',fit)
+  reduced.removeEventListener('change',finish)
+  stopTyping=()=>{}
+ }
+ function tick(){
+  const phrase=phrases[phase]
+  count+=erase?-1:1
+  line.textContent=phrase.slice(0,count)
+  let delay=erase?36:78
+  if(count===phrase.length){
+   if(phase===2)return finish()
+   erase=true
+   delay=1650
+  }else if(!count){
+   phase++
+   erase=false
+   fit()
+   delay=210
+  }
+  timer=setTimeout(tick,delay)
+ }
+ stopTyping=finish
+ window.addEventListener('resize',fit)
+ reduced.addEventListener('change',finish)
+ line.classList.add('typing')
+ line.textContent=''
+ fit()
+ timer=setTimeout(tick,380)
+}
 let slide=0
 function show(step){
 slide=(slide+step+3)%3
 let [k,h,l,id,desc]=[
-['Vig Handelsforening · Odsherred','Et levende<br>lokalsamfund<i class="together"><span>skabes</span> <span class="marked">sammen.<svg aria-hidden="true" viewBox="0 0 400 90" preserveAspectRatio="none"><path pathLength="1" d="M290 2 C211 -4 102 -4 44 2 C6 6 -9 22 -9 51 C-9 93 35 101 146 100 C250 100 380 106 409 82 C430 64 429 21 400 9 C369 -3 289 -6 218 -2"/></svg></span></i>','Derfor skal du være med','om','Når flere vælger lokale virksomheder, giver det arbejde i Vig. Som medlem får du et netværk og en stemme i det, vi gør for byen.'],
+['Vig Handelsforening · Odsherred','Et levende<br>lokalsamfund<i class="together" aria-hidden="true">skabes sammen.</i>','Derfor skal du være med','om','Når flere vælger lokale virksomheder, giver det arbejde i Vig. Som medlem får du et netværk og en stemme i det, vi gør for byen.'],
 ['Byliv · 2026','Mere liv.<i>Hele året.</i>','Se kalenderen','liv','Fra fastelavn i forsamlingshuset til nytårsløb ved Torvehallen. Gå på opdagelse i årets arrangementer.'],
 ['Erhverv · Fællesskab','Mød de<i>lokale.</i>','Find en virksomhed','folk','Fra tømrere og mekanikere til gårdbutikker og caféer. Find medlemmer af Vig Handelsforening i hele Odsherred og omegn.']][slide]
 lead.textContent=desc
 kicker.textContent=k;$('h1').innerHTML=h;cta.textContent=l+' ↓';cta.href='#'+id;count.textContent='0'+(slide+1)+'   /   03     ·     '+['Byen','Bylivet','Erhvervslivet'][slide]
+stopTyping()
+if(!slide){
+ $('h1').setAttribute('aria-label','Et levende lokalsamfund skabes sammen.')
+ typeHero($('.together'))
+}else $('h1').removeAttribute('aria-label')
 if(step&&!matchMedia('(prefers-reduced-motion:reduce)').matches) $('.intro').animate([{opacity:.4,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:350})
 }
 show(0)
