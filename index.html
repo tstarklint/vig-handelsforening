@@ -34,13 +34,16 @@ section{padding:8vw 6%;border-top:1px solid;display:grid;grid-template-columns:3
 #q:focus + #searchHint,#q:not(:placeholder-shown) + #searchHint{display:none}
 @media(max-width:660px){#searchHint{left:12px;margin-top:-6px;font-size:16px}}
 .b main .intro h1 i.together{white-space:nowrap;letter-spacing:inherit;position:relative;width:max-content}
-.together span{display:inline-block;transform-origin:100% 80%}
-.together span+span{transform-origin:0 80%}
-.together svg{position:absolute;top:82%;width:min(3.4em,260px);height:auto;transform:translateX(-50%);overflow:visible;pointer-events:none}
+.together span{display:inline-block}
 @media(prefers-reduced-motion:no-preference){
- .b main .intro h1:has(.together){padding-bottom:min(.62em,47px)}
+ .together span{--apart:-.21em;--near:.038em;animation:drawTogether 2.65s cubic-bezier(.42,0,.24,1) .6s both}
+ .together span+span{--apart:.21em;--near:-.038em}
+ @keyframes drawTogether{
+  0%{transform:translateX(var(--apart))}
+  49%,61%{transform:translateX(var(--near))}
+  100%{transform:translateX(0)}
+ }
 }
-@media(prefers-reduced-motion:reduce){.together svg{display:none}}
 </style><header><a class=logo href="#top"><b>VIG</b> Handelsforening</a><nav><a href="#om">Hvem er vi?</a><a href="#fordele">Medlemskab</a><a href="#liv">Det sker i Vig</a><a href="#folk">Medlemmer</a><a href="#guide">Turistguiden</a><a href="#board">Bestyrelsen</a><a href="#join" data-topic=2>Kontakt</a><a class=mobile href="#join">Bliv medlem ↗</a></nav><a class=pill href="#join">Bliv medlem ↗</a><button id=burger aria-expanded=false>Menu ☰</button></header>
 <main id=top><div class="summer"><img fetchpriority="high" src="sommer-under-traeerne.webp" alt="Festivalgæster i græsset under de grønne træer i Vig"></div><div class=intro><small id=kicker></small><h1></h1><p id=lead></p><a id=cta href="#join" class=pill></a> <a class=also href="#join">Bliv medlem ↗</a></div><div class=controls><button aria-label=Forrige onclick="show(-1)">←</button><button aria-label=Næste onclick="show(1)">→</button><span id=count aria-live=polite></span></div></main>
 <section id=om><small>01 / Hvem er vi?</small>
@@ -97,48 +100,6 @@ contact.oninput=check;check()
 contact.onsubmit=async e=>{e.preventDefault();let data=new FormData(contact);data.set('_subject','Vig Handelsforening · '+topic.value);direct.href='mailto:t.starklint@gmail.com?subject='+encodeURIComponent(topic.value)+'&body='+encodeURIComponent([...data].filter(([k])=>!k.startsWith('_')).map(([k,v])=>k+': '+v).join('\n'));send.disabled=true;feedback.textContent='Sender …'
 try{let r=await fetch(contact.action,{method:'POST',headers:{Accept:'application/json'},body:data,signal:AbortSignal.timeout(18000)});let j=await r.json();if(!r.ok||String(j.success)!=='true'||/activat|confirm/i.test(j.message||''))throw Error();feedback.textContent='Tak! Din henvendelse er sendt til videresendelse.';contact.reset();check();company.required=true;company.parentElement.firstChild.textContent='Virksomhed';direct.href='mailto:t.starklint@gmail.com'}catch{feedback.textContent='Vi kunne ikke bekræfte afsendelsen. Brug mailadressen nedenfor for at åbne din besked i dit mailprogram.'}finally{send.disabled=false}}
 burger.onclick=()=>burger.setAttribute('aria-expanded',$('nav').classList.toggle('open'));$('nav').onclick=()=>{$('nav').classList.remove('open');burger.setAttribute('aria-expanded',false)}
-// The two S letters reach out, shake hands once and release.
-function handshake(line){
- const motion=matchMedia('(prefers-reduced-motion: reduce)')
- if(motion.matches)return
- const [left,right]=line.querySelectorAll('span')
- line.insertAdjacentHTML('beforeend',`<svg viewBox="-110 0 220 58" aria-hidden="true" style="visibility:hidden" fill="var(--hot)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
- <path class="arm" fill="none" stroke-width="6"/><path class="arm" fill="none" stroke-width="6"/>
- <g class="hand">
- <path d="M29 -11 L19 -10 L9 -15 L-3 -13 L-17 1 L-14 11 L-1 17 L20 8 L29 8Z"/>
- <rect x="25" y="-13" width="10" height="23" rx="3"/></g>
- <g class="hand">
- <path d="M-29 -11 L-20 -10 Q-10 -17 -2 -12 L19 3 C24 7 19 13 15 10 L7 4 L14 10 C17 14 12 18 8 15 L1 9 L7 15 C9 19 4 22 0 19 L-17 7 L-29 7Z"/>
- <rect x="-35" y="-13" width="10" height="23" rx="3"/></g>
- <g class="hand">
- <path d="M20 -10 L11 -14 Q5 -17 0 -13 L-10 -4 Q-12 1 -6 1 Q-2 1 4 -5 L8 -3"/>
- <path class="grip" d="M-21 7 L-17 3 Q-12 0 -11 5 Q-6 4 -5 9 Q0 9 0 14 L-4 19 Q-9 22 -11 17 Q-16 18 -17 13 Q-23 13 -21 7Z M-17 13 L-11 5 M-11 17 L-5 9"/>
- </g></svg>`)
- const art=line.querySelector('svg'),hands=art.querySelectorAll('.hand'),arms=art.querySelectorAll('.arm'),grip=art.querySelector('.grip')
- art.style.left=((left.offsetWidth+right.offsetLeft)*50/line.offsetWidth)+'%'
- // Time, separation, vertical position, scale and finger curl.
- const poses=[[0,34,2,0,0],[400,25,36,.94,0],[600,21,36,1,0],[1010,0,34,1,1],[1180,0,34,1,1],[1430,0,29,1,1],[1740,0,41,1,1],[2010,0,35,1,1],[2260,0,35,1,1],[2670,24,36,.94,0],[3100,34,2,0,0]]
- let start
- function frame(now){
-  if(!line.isConnected)return
-  start??=now+650
-  const t=now-start
-  if(motion.matches||t>=3100){art.remove();return}
-  requestAnimationFrame(frame)
-  if(t<0)return
-  const i=poses.findIndex(p=>p[0]>t),a=poses[i-1],b=poses[i]
-  const u=(t-a[0])/(b[0]-a[0]),mix=(1-Math.cos(Math.PI*u))/2
-  const [,gap,y,k,curl]=a.map((v,j)=>v+(b[j]-v)*mix)
-  art.style.visibility='visible'
-  hands.forEach((g,j)=>g.setAttribute('transform',`translate(${j===1?-gap:gap} ${y}) scale(${k})`))
-  grip.style.opacity=Math.max(0,curl*4-3)
-  arms.forEach((path,j)=>{
-   const d=j?1:-1
-   path.setAttribute('d',`M${d*26} 1 C${d*(26+40*k)} ${9*k} ${d*(gap+68*k)} ${y+15*k} ${d*(gap+31*k)} ${y-k}`)
-  })
- }
- requestAnimationFrame(frame)
-}
 let slide=0
 function show(step){
 slide=(slide+step+3)%3
@@ -148,7 +109,6 @@ let [k,h,l,id,desc]=[
 ['Erhverv · Fællesskab','Mød de<i>lokale.</i>','Find en virksomhed','folk','Fra tømrere og mekanikere til gårdbutikker og caféer. Find medlemmer af Vig Handelsforening i hele Odsherred og omegn.']][slide]
 lead.textContent=desc
 kicker.textContent=k;$('h1').innerHTML=h;cta.textContent=l+' ↓';cta.href='#'+id;count.textContent='0'+(slide+1)+'   /   03     ·     '+['Byen','Bylivet','Erhvervslivet'][slide]
-if(!slide)handshake($('.together'))
 if(step&&!matchMedia('(prefers-reduced-motion:reduce)').matches) $('.intro').animate([{opacity:.4,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:350})
 }
 show(0)
