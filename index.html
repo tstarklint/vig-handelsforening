@@ -61,6 +61,19 @@ form,.high,.recruit,.next{border-radius:24px}
 .high picture{display:block;position:relative;align-self:stretch;overflow:hidden;min-width:0}
 .high picture img{display:block;position:absolute;inset:0;transform:scale(1.025)}
 @media(max-width:760px){.high picture{height:230px}}
+@media(max-width:760px){
+ header .logo{width:72px;margin-left:-5px}
+ header{padding:7px 6%}
+ #burger{font-size:14px}
+ #kicker{font-size:9px;letter-spacing:1.55px}
+ .b main .intro h1{margin:17px 0 20px;line-height:.96;font-size:min(9.1vw,56px)}
+ .b main .intro p{margin:0 0 22px;line-height:1.43;font-size:15px;max-width:34em}
+ .b main{padding:101px 6% 23px;gap:26px}
+ .b main .summer{width:min(48vw,198px)}
+ .b main #cta{font-size:15px;min-height:46px;padding:12px 24px}
+ .b main .controls{justify-content:center;gap:12px;font-size:12px}
+ .controls button{width:38px;height:38px;font-size:18px}
+}
 </style><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="vig-blue" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
 <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.32 0 0 1.29 0" result="shape"/>
@@ -70,7 +83,7 @@ form,.high,.recruit,.next{border-radius:24px}
 <filter id="vig-white" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
 <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1.32 0 0 1.29 0"/>
 </filter></defs></svg><header><a class=logo href="#top"><img width="160" height="160" src="vig-logo.png" alt="Vig Handelsforening – til forsiden"></a><nav><a href="#om">Hvem er vi?</a><a href="#fordele">Medlemskab</a><a href="#liv">Det sker i Vig</a><a href="#folk">Medlemmer</a><a href="#guide">Turistguiden</a><a href="#board">Bestyrelsen</a><a href="#join" data-topic=2>Kontakt</a><a class=mobile href="#join">Bliv medlem ↗</a></nav><a class=pill href="#join">Bliv medlem ↗</a><button id=burger aria-expanded=false>Menu ☰</button></header>
-<main id=top><div class="summer"><img fetchpriority="high" src="sommer-under-traeerne.webp" alt="Festivalgæster i græsset under de grønne træer i Vig"></div><div class=intro><small id=kicker></small><h1></h1><p id=lead></p><a id=cta href="#join" class=pill></a> <a class=also href="#join">Bliv medlem ↗</a></div><div class=controls><button aria-label=Forrige onclick="show(-1)">←</button><button aria-label=Næste onclick="show(1)">→</button><span id=count aria-live=polite></span></div></main>
+<main id=top><div class="summer"><img fetchpriority="high" src="sommer-under-traeerne.webp" alt="Festivalgæster i græsset under de grønne træer i Vig"></div><div class=intro><small id=kicker></small><h1></h1><p id=lead></p><a id=cta href="#join" class=pill></a></div><div class=controls><button aria-label=Forrige onclick="show(-1)">←</button><button aria-label=Næste onclick="show(1)">→</button><span id=count aria-live=polite></span></div></main>
 <section id=om><small>01 / Hvem er vi?</small>
 <div class=voice><div><blockquote>“For en levende by kommer ikke af sig selv.”</blockquote>
 <p>Det kræver, at vi bakker op om hinanden, bruger vores lokale butikker og virksomheder og støtter de mange gode initiativer, der bliver taget.</p>
@@ -124,7 +137,7 @@ function readBook(y){year=y;no=1;turn(0);reader.showModal()}
 function turn(n){no=Math.max(1,Math.min(32,no+n));sheet.src='pages/'+year+'-'+no+'.jpg';page.textContent=year+' · '+no+' / 32';sheet.alt='Turistguiden '+year+', side '+no;prev.disabled=no===1;forward.disabled=no===32}
 reader.onkeydown=e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)}
 let start;sheet.ontouchstart=e=>start=e.touches[0].clientX;sheet.ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>55)turn(dx<0?1:-1)}
-document.querySelectorAll('a[href="#join"]').forEach(a=>a.onclick=()=>{topic.selectedIndex=Number(a.dataset.topic||0);topic.onchange()})
+document.querySelectorAll('a[href="#join"]').forEach(a=>a.onclick=()=>{if(a.hash!=='#join')return;topic.selectedIndex=Number(a.dataset.topic||0);topic.onchange()})
 topic.onchange=()=>{company.required=topic.selectedIndex!==2;company.parentElement.firstChild.textContent=company.required?'Virksomhed':'Virksomhed (valgfri)';feedback.textContent=''}
 function check(){email.required=!phone.value.trim();phone.setCustomValidity(phone.value&&phone.value.replace(/\D/g,'').length<8?'Skriv mindst otte cifre.':'')}
 contact.oninput=check;check()
@@ -185,7 +198,7 @@ let slide=0
 function show(step){
 slide=(slide+step+3)%3
 let [k,h,l,id,desc]=[
-['Vig Handelsforening · Odsherred','Et levende<br>lokalsamfund<i class="together" aria-hidden="true">skabes sammen.</i>','Derfor skal du være med','om','Når flere vælger lokale virksomheder, giver det arbejde i Vig. Som medlem får du et netværk og en stemme i det, vi gør for byen.'],
+['Vig Handelsforening · Odsherred','Et levende<br>lokalsamfund<i class="together" aria-hidden="true">skabes sammen.</i>','Bliv medlem','join','Når flere vælger lokale virksomheder, giver det arbejde i Vig. Som medlem får du et netværk og en stemme i det, vi gør for byen.'],
 ['Byliv · 2026','Mere liv.<i>Hele året.</i>','Se kalenderen','liv','Fra fastelavn i forsamlingshuset til nytårsløb ved Torvehallen. Gå på opdagelse i årets arrangementer.'],
 ['Erhverv · Fællesskab','Mød de<i>lokale.</i>','Find en virksomhed','folk','Fra tømrere og mekanikere til gårdbutikker og caféer. Find medlemmer af Vig Handelsforening i hele Odsherred og omegn.']][slide]
 lead.textContent=desc
