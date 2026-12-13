@@ -34,15 +34,14 @@ section{padding:8vw 6%;border-top:1px solid;display:grid;grid-template-columns:3
 #q:focus + #searchHint,#q:not(:placeholder-shown) + #searchHint{display:none}
 @media(max-width:660px){#searchHint{left:12px;margin-top:-6px;font-size:16px}}
 .b main .intro h1 i.together{white-space:nowrap;letter-spacing:inherit;position:relative;width:max-content}
+.together{padding-top:.13em}
 .together span{display:inline-block}
+.together .marked{position:relative;margin-left:.05em}
+.marked svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.marked path{fill:none;stroke:currentColor;stroke-width:clamp(1.25px,.15vw,2.4px);stroke-linecap:round;opacity:.82;vector-effect:non-scaling-stroke}
 @media(prefers-reduced-motion:no-preference){
- .together span{--apart:-.21em;--near:.038em;animation:drawTogether 2.65s cubic-bezier(.42,0,.24,1) .6s both}
- .together span+span{--apart:.21em;--near:-.038em}
- @keyframes drawTogether{
-  0%{transform:translateX(var(--apart))}
-  49%,61%{transform:translateX(var(--near))}
-  100%{transform:translateX(0)}
- }
+ .marked path{stroke-dasharray:1 1;animation:pencil 1.18s cubic-bezier(.36,.1,.33,.98) .75s both}
+ @keyframes pencil{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 }
 </style><header><a class=logo href="#top"><b>VIG</b> Handelsforening</a><nav><a href="#om">Hvem er vi?</a><a href="#fordele">Medlemskab</a><a href="#liv">Det sker i Vig</a><a href="#folk">Medlemmer</a><a href="#guide">Turistguiden</a><a href="#board">Bestyrelsen</a><a href="#join" data-topic=2>Kontakt</a><a class=mobile href="#join">Bliv medlem ↗</a></nav><a class=pill href="#join">Bliv medlem ↗</a><button id=burger aria-expanded=false>Menu ☰</button></header>
 <main id=top><div class="summer"><img fetchpriority="high" src="sommer-under-traeerne.webp" alt="Festivalgæster i græsset under de grønne træer i Vig"></div><div class=intro><small id=kicker></small><h1></h1><p id=lead></p><a id=cta href="#join" class=pill></a> <a class=also href="#join">Bliv medlem ↗</a></div><div class=controls><button aria-label=Forrige onclick="show(-1)">←</button><button aria-label=Næste onclick="show(1)">→</button><span id=count aria-live=polite></span></div></main>
@@ -104,7 +103,7 @@ let slide=0
 function show(step){
 slide=(slide+step+3)%3
 let [k,h,l,id,desc]=[
-['Vig Handelsforening · Odsherred','Et levende<br>lokalsamfund<i class="together"><span>skabes</span> <span>sammen.</span></i>','Derfor skal du være med','om','Når flere vælger lokale virksomheder, giver det arbejde i Vig. Som medlem får du et netværk og en stemme i det, vi gør for byen.'],
+['Vig Handelsforening · Odsherred','Et levende<br>lokalsamfund<i class="together"><span>skabes</span> <span class="marked">sammen.<svg aria-hidden="true" viewBox="0 0 400 90" preserveAspectRatio="none"><path pathLength="1" d="M290 2 C211 -4 102 -4 44 2 C6 6 -9 22 -9 51 C-9 93 35 101 146 100 C250 100 380 106 409 82 C430 64 429 21 400 9 C369 -3 289 -6 218 -2"/></svg></span></i>','Derfor skal du være med','om','Når flere vælger lokale virksomheder, giver det arbejde i Vig. Som medlem får du et netværk og en stemme i det, vi gør for byen.'],
 ['Byliv · 2026','Mere liv.<i>Hele året.</i>','Se kalenderen','liv','Fra fastelavn i forsamlingshuset til nytårsløb ved Torvehallen. Gå på opdagelse i årets arrangementer.'],
 ['Erhverv · Fællesskab','Mød de<i>lokale.</i>','Find en virksomhed','folk','Fra tømrere og mekanikere til gårdbutikker og caféer. Find medlemmer af Vig Handelsforening i hele Odsherred og omegn.']][slide]
 lead.textContent=desc
