@@ -105,4 +105,45 @@ function render(start=0){
 }
 geo.onclick=()=>{map=!map;render()};order.onclick=()=>{alpha=!alpha;render()};q.oninput=render;el('clearAll').onclick=()=>{alpha=false;cat=0;q.value='';render()}
 render();sync()
+
+// Animate only the hint. Search results always reflect the visitor's input.
+function animateSearchHint(field) {
+ const examples = ['mekaniker', 'kaffe', 'utæt tag', 'tømrer']
+ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+ let visible = false, timer, index = 0
+ function refresh() {
+  clearTimeout(timer)
+  const focused = field === document.activeElement
+  if (focused || field.value || reduced.matches || !visible || document.hidden) {
+   field.placeholder = focused ? '' : 'Prøv fx mekaniker eller kaffe'
+   return
+  }
+  let length = 0, deleting = false
+  function tick() {
+   const word = examples[index]
+   length += deleting ? -1 : 1
+   field.placeholder = 'Prøv fx ' + word.slice(0, length) + '│'
+   let delay = deleting ? 55 : 105
+   if (length === word.length) {
+    deleting = true
+    delay = 1900
+   } else if (!length) {
+    deleting = false
+    index = (index + 1) % examples.length
+    delay = 330
+   }
+   timer = setTimeout(tick, delay)
+  }
+  tick()
+ }
+ for (const event of ['focus','blur','input']) field.addEventListener(event, refresh)
+ document.addEventListener('visibilitychange', refresh)
+ reduced.addEventListener('change', refresh)
+ el('clearAll').addEventListener('click', refresh)
+ new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting
+  refresh()
+ }).observe(field)
+}
+animateSearchHint(q)
 })()
