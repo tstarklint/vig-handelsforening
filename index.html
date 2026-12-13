@@ -46,7 +46,8 @@ header{padding-block:5px}
 header .logo{width:102px;flex:none;margin-left:-9px;background:var(--spring);isolation:isolate}header .logo img{filter:url(#vig-blue);clip-path:inset(3px)}
 .logo img,.footmark img{display:block;width:100%;height:auto}
 .b footer{display:grid;grid-template-columns:.75fr 1.2fr 1fr 1fr;gap:40px 4vw;align-items:start;padding:58px 6% 30px;line-height:1.55;font-size:16px}
-.footmark{width:136px;margin:-17px 0 0 -12px;mix-blend-mode:screen;filter:grayscale(1) invert(1) contrast(1.9)}
+.footmark{width:136px;margin:-17px 0 0 -12px;}
+.footmark img{filter:url(#vig-white);clip-path:inset(3px)}
 footer h3{margin:0 0 13px;color:var(--spring);font:bold 14px Arial;letter-spacing:.08em;text-transform:uppercase}
 footer address{font-style:normal}
 footer a{display:block;width:fit-content;text-underline-offset:4px}
@@ -65,6 +66,9 @@ form,.high,.recruit,.next{border-radius:24px}
 <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.32 0 0 1.29 0" result="shape"/>
 <feFlood style="flood-color:var(--ink)" />
 <feComposite in2="shape" operator="in"/>
+</filter>
+<filter id="vig-white" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+<feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1.32 0 0 1.29 0"/>
 </filter></defs></svg><header><a class=logo href="#top"><img width="160" height="160" src="vig-logo.png" alt="Vig Handelsforening – til forsiden"></a><nav><a href="#om">Hvem er vi?</a><a href="#fordele">Medlemskab</a><a href="#liv">Det sker i Vig</a><a href="#folk">Medlemmer</a><a href="#guide">Turistguiden</a><a href="#board">Bestyrelsen</a><a href="#join" data-topic=2>Kontakt</a><a class=mobile href="#join">Bliv medlem ↗</a></nav><a class=pill href="#join">Bliv medlem ↗</a><button id=burger aria-expanded=false>Menu ☰</button></header>
 <main id=top><div class="summer"><img fetchpriority="high" src="sommer-under-traeerne.webp" alt="Festivalgæster i græsset under de grønne træer i Vig"></div><div class=intro><small id=kicker></small><h1></h1><p id=lead></p><a id=cta href="#join" class=pill></a> <a class=also href="#join">Bliv medlem ↗</a></div><div class=controls><button aria-label=Forrige onclick="show(-1)">←</button><button aria-label=Næste onclick="show(1)">→</button><span id=count aria-live=polite></span></div></main>
 <section id=om><small>01 / Hvem er vi?</small>
