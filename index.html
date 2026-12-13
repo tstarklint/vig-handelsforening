@@ -95,6 +95,12 @@ form,.high,.recruit,.next{border-radius:24px}
 @media(min-width:761px) and (max-height:760px){
  .scroll-cue{bottom:max(16px,calc(760px - 100svh + 14px))}
 }
+header #burger{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 2px 0 12px;font-size:16px;font-weight:bold}
+header #main-nav{display:none;position:absolute;right:5%;top:calc(50% + 28px);width:min(300px,90vw);max-height:calc(100dvh - 100px);overflow:auto;background:var(--paper);padding:12px 22px;gap:0;border-radius:20px;box-shadow:0 10px 40px #17264024}
+header #main-nav.open{display:grid}
+#main-nav a{display:flex;align-items:center;min-height:44px;font-size:16px}
+#main-nav a+a{border-top:1px solid #173cb824}
+#burger[aria-expanded=true] svg path{d:path("M3 3L18 17M3 17L18 3")}
 </style><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="vig-blue" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
 <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.32 0 0 1.29 0" result="shape"/>
@@ -103,7 +109,7 @@ form,.high,.recruit,.next{border-radius:24px}
 </filter>
 <filter id="vig-white" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
 <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1.32 0 0 1.29 0"/>
-</filter></defs></svg><header><a class=logo href="#top"><img width="160" height="160" src="vig-logo.png" alt="Vig Handelsforening – til forsiden"></a><nav><a href="#om">Hvem er vi?</a><a href="#fordele">Medlemskab</a><a href="#liv">Det sker i Vig</a><a href="#folk">Medlemmer</a><a href="#guide">Turistguiden</a><a href="#board">Bestyrelsen</a><a href="#join" data-topic=2>Kontakt</a><a class=mobile href="#join">Bliv medlem ↗</a></nav><a class=pill href="#join">Bliv medlem ↗</a><button id=burger aria-expanded=false>Menu ☰</button></header>
+</filter></defs></svg><header><a class=logo href="#top"><img width="160" height="160" src="vig-logo.png" alt="Vig Handelsforening – til forsiden"></a><button id="burger" type="button" aria-expanded="false" aria-controls="main-nav">Menu <svg aria-hidden="true" width="21" height="20" viewBox="0 0 21 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4h19M1 10h19M1 16h19"/></svg></button><nav id="main-nav" aria-label="Hovedmenu"><a href="#om">Hvem er vi?</a><a href="#fordele">Medlemskab</a><a href="#liv">Det sker i Vig</a><a href="#folk">Medlemmer</a><a href="#guide">Turistguiden</a><a href="#board">Bestyrelsen</a><a href="#join" data-topic=2>Kontakt</a><a class=mobile href="#join">Bliv medlem ↗</a></nav></header>
 <main id=top><div class="summer"><img fetchpriority="high" src="sommer-under-traeerne.webp" alt="Festivalgæster i græsset under de grønne træer i Vig"></div><div class=intro><small id=kicker>Vig Handelsforening · Odsherred</small><h1 aria-label="Et levende lokalsamfund skabes sammen.">Et levende<br>lokalsamfund<i class="together" aria-hidden="true">skabes sammen.</i></h1><p id=lead>Når flere vælger lokale virksomheder, giver det arbejde i Vig. Som medlem får du et netværk og en stemme i det, vi gør for byen.</p><a id=cta href="#join" class=pill>Bliv medlem ↓</a></div><a class="scroll-cue" href="#om" aria-label="Rul ned til Hvem er vi"><svg width="26" height="32" viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3v25M3 18l10 10 10-10"/></svg></a></main>
 <section id=om><small>01 / Hvem er vi?</small>
 <div class=voice><div><blockquote>“For en levende by kommer ikke af sig selv.”</blockquote>
@@ -164,7 +170,16 @@ function check(){email.required=!phone.value.trim();phone.setCustomValidity(phon
 contact.oninput=check;check()
 contact.onsubmit=async e=>{e.preventDefault();let data=new FormData(contact);data.set('_subject','Vig Handelsforening · '+topic.value);direct.href='mailto:t.starklint@gmail.com?subject='+encodeURIComponent(topic.value)+'&body='+encodeURIComponent([...data].filter(([k])=>!k.startsWith('_')).map(([k,v])=>k+': '+v).join('\n'));send.disabled=true;feedback.textContent='Sender …'
 try{let r=await fetch(contact.action,{method:'POST',headers:{Accept:'application/json'},body:data,signal:AbortSignal.timeout(18000)});let j=await r.json();if(!r.ok||String(j.success)!=='true'||/activat|confirm/i.test(j.message||''))throw Error();feedback.textContent='Tak! Din henvendelse er sendt til videresendelse.';contact.reset();check();company.required=true;company.parentElement.firstChild.textContent='Virksomhed';direct.href='mailto:t.starklint@gmail.com'}catch{feedback.textContent='Vi kunne ikke bekræfte afsendelsen. Brug mailadressen nedenfor for at åbne din besked i dit mailprogram.'}finally{send.disabled=false}}
-burger.onclick=()=>burger.setAttribute('aria-expanded',$('nav').classList.toggle('open'));$('nav').onclick=()=>{$('nav').classList.remove('open');burger.setAttribute('aria-expanded',false)}
+const menuButton=$('#burger'),menuPanel=$('#main-nav')
+function setMenu(open){
+ menuPanel.classList.toggle('open',open)
+ menuButton.setAttribute('aria-expanded',String(open))
+}
+menuButton.onclick=()=>setMenu(!menuPanel.classList.contains('open'))
+menuPanel.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)})
+document.addEventListener('click',e=>{if(!e.target.closest('#burger,#main-nav'))setMenu(false)})
+document.addEventListener('focusin',e=>{if(!e.target.closest('#burger,#main-nav'))setMenu(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuPanel.classList.contains('open')){setMenu(false);menuButton.focus()}})
 document.querySelector('.scroll-cue').addEventListener('click',event=>{
  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
  event.preventDefault()
