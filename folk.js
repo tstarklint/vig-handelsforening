@@ -2,7 +2,7 @@
 const data=`Alex Slamsuger|1|Slamsugning og kloakservice|stoppet afløb kloak septiktank|alexslamsugning.dk|59315500
 Auto-El Teknik|3|Autoelektrik og fejlfinding på biler|mekaniker bilelektronik strøm batteri
 Awaze|9|Udlejning af ferieboliger og sommerhuse|novasol sommerhus ferie
-C.E. Larsen Byg|1|Tømrer- og snedkerarbejde, fra nye tage til renovering|utæt tag tømrer tagarbejde vinduer døre terrasse tilbygning nybyg træ|celarsenbyg.dk|21684458|20
+C. E. Larsen Byg|1|Tømrer- og snedkerarbejde, fra nye tage til renovering|ce larsen byg utæt tag tømrer tagarbejde vinduer døre terrasse tilbygning nybyg træ|celarsenbyg.dk|21684458|20
 Røde Kors Trundholm|5|Genbrug og frivilligt socialt arbejde|dansk røde kors genbrugstøj butik
 Faldine Shoppen|5|Foder og rideudstyr|hest kæledyr dyr
 FK Odsherred / Vig Motion|7|Idræt og motion i lokalt fællesskab|sport løb træning
@@ -53,7 +53,7 @@ for(let i=firms.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[firms[i
 let cat=0,alpha=false,map=false
 const tile=(f,n=0)=>{
  let pic=f.images[n],a=f.name.split(/[ /-]+/).filter(w=>w!=='&').slice(0,3),initials=a.length===1?a[0].slice(0,2):a.map(w=>w[0]).join('')
- return '<span class="cover" style="--tile:'+['#ffdc47','#192ed0','#ff8257','#b8e4d3'][f.i%4]+';--type:'+(f.i%4===1?'#ffdc47':'#142abc')+'">'+(pic?'<img loading="lazy" alt="" class="'+(f.pg==20?'ce ce'+n:'')+'" src="'+(typeof pic==='number'?'medlemmer/'+pic+'.jpg':pic)+'">':'<b aria-hidden="true">'+initials.toUpperCase()+'</b>')+'</span>'
+ return '<span class="cover" style="--tile:'+['#FFDA53','#173CB8','#24754A','#D5EBA9'][f.i%4]+';--type:'+([1,2].includes(f.i%4)?'#F8F6EE':'#173CB8')+'">'+(pic?'<img loading="lazy" alt="" class="'+(f.pg==20?'ce ce'+n:'')+'" src="'+(typeof pic==='number'?'medlemmer/'+pic+'.jpg':pic)+'">':'<b aria-hidden="true">'+initials.toUpperCase()+'</b>')+'</span>'
 }
 function show(f){
  if(!f)return
