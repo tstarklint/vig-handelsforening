@@ -106,31 +106,42 @@ function render(start=0){
 geo.onclick=()=>{map=!map;render()};order.onclick=()=>{alpha=!alpha;render()};q.oninput=render;el('clearAll').onclick=()=>{alpha=false;cat=0;q.value='';render()}
 render();sync()
 
-// Animate only the hint. Search results always reflect the visitor's input.
+// Keep visual examples separate from the input and its accessible label.
 function animateSearchHint(field) {
  const examples = ['mekaniker', 'kaffe', 'utæt tag', 'tømrer']
  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+ const box = document.createElement('span')
+ box.className = 'queryBox'
+ const hint = document.createElement('span')
+ hint.id = 'searchHint'
+ hint.setAttribute('aria-hidden','true')
+ const word = document.createElement('b')
+ hint.append('Prøv fx ', word)
+ field.before(box)
+ box.append(field, hint)
+ field.placeholder = ' '
  let visible = false, timer, index = 0
  function refresh() {
   clearTimeout(timer)
-  const focused = field === document.activeElement
-  if (focused || field.value || reduced.matches || !visible || document.hidden) {
-   field.placeholder = focused ? '' : 'Prøv fx mekaniker eller kaffe'
+  if (field === document.activeElement || field.value || document.hidden) return
+  if (reduced.matches || !visible) {
+   hint.textContent = 'Prøv fx mekaniker eller kaffe'
    return
   }
+  hint.replaceChildren('Prøv fx ', word)
   let length = 0, deleting = false
   function tick() {
-   const word = examples[index]
+   const example = examples[index]
    length += deleting ? -1 : 1
-   field.placeholder = 'Prøv fx ' + word.slice(0, length) + '│'
-   let delay = deleting ? 55 : 105
-   if (length === word.length) {
+   word.textContent = example.slice(0, length)
+   let delay = deleting ? 65 : 115
+   if (length === example.length) {
     deleting = true
-    delay = 1900
+    delay = 1200
    } else if (!length) {
     deleting = false
     index = (index + 1) % examples.length
-    delay = 330
+    delay = 230
    }
    timer = setTimeout(tick, delay)
   }

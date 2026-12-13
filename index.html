@@ -19,7 +19,21 @@ section{padding:8vw 6%;border-top:1px solid;display:grid;grid-template-columns:3
 @media(min-width:541px) and (max-width:760px){.b main{min-height:970px}}
 @media(max-width:420px){.also{display:block;margin-left:0}.b main{min-height:900px}}
 @media(max-width:380px){section,footer{overflow-wrap:anywhere;overflow-x:clip}.pill{white-space:normal;gap:8px;padding:14px 15px}.b .intro h1{font-size:10vw}.b .intro p{font-size:16px}#benefits summary{font-size:18px}}@media(min-width:761px) and (max-width:950px){.b #art{clip-path:circle(22vw at 75% 65%)}}@media(min-width:951px){.b .intro h1{font-size:min(6.7vw,10.5vh)}} .summer{position:absolute;width:min(36.5vw,73vh);aspect-ratio:1;right:3%;top:51%;transform:translateY(-50%);border-radius:50%;overflow:hidden}.summer img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}.summer:hover img{transform:scale(1.05)}@media(max-width:760px){.summer{width:min(82vw,330px);top:auto;bottom:10%;right:50%;transform:translateX(50%)}}@media(prefers-reduced-motion:reduce){.summer:hover img{transform:none}}</style><link rel="stylesheet" href="folk.css">
-<header><a class=logo href="#top"><b>VIG</b> Handelsforening</a><nav><a href="#om">Hvem er vi?</a><a href="#fordele">Medlemskab</a><a href="#liv">Det sker i Vig</a><a href="#folk">Medlemmer</a><a href="#guide">Turistguiden</a><a href="#board">Bestyrelsen</a><a href="#join" data-topic=2>Kontakt</a><a class=mobile href="#join">Bliv medlem ↗</a></nav><a class=pill href="#join">Bliv medlem ↗</a><button id=burger aria-expanded=false>Menu ☰</button></header>
+<style>
+@media(max-width:760px){
+.b main{display:flex;flex-direction:column;height:auto;min-height:0;padding:94px 6% 25px;gap:24px}
+.b main .intro,.b main .controls,.b main .summer{position:static;transform:none;width:100%}
+.b main .summer{order:1;width:min(56vw,240px);align-self:center;flex:none}
+.b main .controls{order:2}
+.b main .intro h1{font-size:min(10.4vw,56px)}
+}
+.seek .queryBox{display:grid;align-items:center;position:relative}
+.seek .queryBox input{font-size:16px;box-sizing:border-box}
+#searchHint{position:absolute;left:16px;pointer-events:none;white-space:nowrap;font:normal 17px Arial,sans-serif;letter-spacing:normal;text-transform:none;color:var(--ink)}
+#searchHint b{font-weight:700;color:var(--ink);border-right:2px solid currentColor;padding-right:2px}
+#q:focus + #searchHint,#q:not(:placeholder-shown) + #searchHint{display:none}
+@media(max-width:660px){#searchHint{left:12px;margin-top:-6px;font-size:16px}}
+</style><header><a class=logo href="#top"><b>VIG</b> Handelsforening</a><nav><a href="#om">Hvem er vi?</a><a href="#fordele">Medlemskab</a><a href="#liv">Det sker i Vig</a><a href="#folk">Medlemmer</a><a href="#guide">Turistguiden</a><a href="#board">Bestyrelsen</a><a href="#join" data-topic=2>Kontakt</a><a class=mobile href="#join">Bliv medlem ↗</a></nav><a class=pill href="#join">Bliv medlem ↗</a><button id=burger aria-expanded=false>Menu ☰</button></header>
 <main id=top><div class="summer"><img fetchpriority="high" src="sommer-under-traeerne.webp" alt="Festivalgæster i græsset under de grønne træer i Vig"></div><div class=intro><small id=kicker></small><h1></h1><p id=lead></p><a id=cta href="#join" class=pill></a> <a class=also href="#join">Bliv medlem ↗</a></div><div class=controls><button aria-label=Forrige onclick="show(-1)">←</button><button aria-label=Næste onclick="show(1)">→</button><span id=count aria-live=polite></span></div></main>
 <section id=om><small>01 / Hvem er vi?</small>
 <div class=voice><div><blockquote>“For en levende by kommer ikke af sig selv.”</blockquote>
@@ -87,4 +101,4 @@ kicker.textContent=k;$('h1').innerHTML=h;cta.textContent=l+' ↓';cta.href='#'+i
 if(step&&!matchMedia('(prefers-reduced-motion:reduce)').matches) $('.intro').animate([{opacity:.4,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:350})
 }
 show(0)
-</script><script src="kalender.js"></script><script src="folk.js"></script></html>
+</script><script src="kalender.js"></script><script src="folk.js?v=3"></script></html>
