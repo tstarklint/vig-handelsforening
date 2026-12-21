@@ -51,6 +51,12 @@ const firms=data.split('\n').map((line,i)=>{
 })
 for(let i=firms.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[firms[i],firms[j]]=[firms[j],firms[i]]}
 let cat=0,alpha=false,map=false
+function thumbnail(f){
+ const logo=window.vigLogos?.[f.slug]
+ if(!logo)return tile({...f,images:[]})
+ const [size, dark, src]=logo
+ return '<span class="cover member-logo'+(dark?' dark':'')+'" style="--size:'+size+'%"><img alt="" src="'+src+'"></span>'
+}
 const tile=(f,n=0)=>{
  let pic=f.images[n],a=f.name.split(/[ /-]+/).filter(w=>w!=='&').slice(0,3),initials=a.length===1?a[0].slice(0,2):a.map(w=>w[0]).join('')
  return '<span class="cover" style="--tile:'+(f.i%2?'var(--ink)':'var(--spring)')+';--type:'+(f.i%2?'var(--paper)':'var(--ink)')+'">'+(pic?'<img loading="lazy" alt="" class="'+(f.slug==='kaffe-ko'?'ko-logo':f.pg==20?'ce ce'+n:'')+'" src="'+(typeof pic==='number'?'medlemmer/'+pic+'.jpg':pic)+'">':'<b aria-hidden="true">'+initials.toUpperCase()+'</b>')+'</span>'
@@ -99,7 +105,7 @@ function render(start=0){
  if(map){b.textContent=f.name;b.onclick=()=>{for(let item of el('pins').children)item.setAttribute('aria-pressed',item===b)
  el('mapframe').innerHTML='<iframe title="Kort over '+f.name+'" src="https://maps.google.com/maps?q='+f.loc+'&output=embed"></iframe><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+f.loc+'">Åbn i Google Maps ↗</a> <button class="pill">Se profil ↗</button>';el('mapframe').querySelector('button').onclick=()=>openFirm(f)}
  el('pins').append(b);continue}
- b.className='company';b.innerHTML=tile(f)+'<span class="identity"><strong>'+f.name+'</strong><small>'+labels[f.c]+' · '+f.place+'</small></span><span aria-hidden="true">›</span>';b.onclick=()=>openFirm(f);grid.append(b)
+ b.className='company';b.innerHTML=thumbnail(f)+'<span class="identity"><strong>'+f.name+'</strong><small>'+labels[f.c]+' · '+f.place+'</small></span><span aria-hidden="true">›</span>';b.onclick=()=>openFirm(f);grid.append(b)
  }
  if(map)el('pins').firstChild.click()
 }
