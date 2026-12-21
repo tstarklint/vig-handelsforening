@@ -59,12 +59,15 @@ function thumbnail(f){
 }
 const tile=(f,n=0)=>{
  let pic=f.images[n],a=f.name.split(/[ /-]+/).filter(w=>w!=='&').slice(0,3),initials=a.length===1?a[0].slice(0,2):a.map(w=>w[0]).join('')
- return '<span class="cover" style="--tile:'+(f.i%2?'var(--ink)':'var(--spring)')+';--type:'+(f.i%2?'var(--paper)':'var(--ink)')+'">'+(pic?'<img loading="lazy" alt="" class="'+(f.slug==='kaffe-ko'?'ko-logo':f.pg==20?'ce ce'+n:'')+'" src="'+(typeof pic==='number'?'medlemmer/'+pic+'.jpg':pic)+'">':'<b aria-hidden="true">'+initials.toUpperCase()+'</b>')+'</span>'
+ return '<span class="cover" style="--tile:'+(f.i%2?'var(--ink)':'var(--spring)')+';--type:'+(f.i%2?'var(--paper)':'var(--ink)')+'">'+(pic?'<img loading="eager" alt="" class="'+(f.slug==='kaffe-ko'?'ko-logo':f.pg==20?'ce ce'+n:'')+'" src="'+(typeof pic==='number'?'medlemmer/'+pic+'.jpg':pic)+'">':'<b aria-hidden="true">'+initials.toUpperCase()+'</b>')+'</span>'
 }
 function show(f){
  if(!f)return
- el('inside').innerHTML=tile(f)+'<div class="info"><div id="photos"></div><small>'+labels[f.c]+' · '+f.place+'</small><h3 id="firmName">'+f.name+'</h3><p>'+f.desc+'.</p><div class="actions">'+(f.url?'<a target="_blank" rel="noopener" href="https://'+f.url+'">Hjemmeside ↗</a>':'')+(f.phone?'<a href="tel:+45'+f.phone+'">Ring '+f.phone.match(/../g).join(' ')+'</a>':'')+'<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+f.loc+'">Find på kort ↗</a>'+(f.pg?'<button id="inGuide">Turistguiden 2026 · s. '+f.pg+' ↗</button>':'')+'<button id="shareFirm">Kopiér profillink</button></div></div>'
- if(f.images.length>1)f.images.forEach((v,n)=>{let b=document.createElement('button');b.textContent='Foto '+(n+1);b.onclick=()=>profile.querySelector('.cover').outerHTML=tile(f,n);el('photos').append(b)})
+ const logo=window.vigLogos?.[f.slug] && f.slug!=='kaffe-ko'
+ const banner=logo && !f.images.length ? thumbnail(f) : tile(f)
+ const badge=logo && f.images.length ? thumbnail(f) : ''
+ el('inside').innerHTML=banner+'<div class="info"><div id="photos"></div><div class="profile-meta">'+badge+'<small>'+labels[f.c]+' · '+f.place+'</small></div><h3 id="firmName">'+f.name+'</h3><p>'+f.desc+'.</p><div class="actions">'+(f.url?'<a target="_blank" rel="noopener" href="https://'+f.url+'">Hjemmeside ↗</a>':'')+(f.phone?'<a href="tel:+45'+f.phone+'">Ring '+f.phone.match(/../g).join(' ')+'</a>':'')+'<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+f.loc+'">Find på kort ↗</a>'+(f.pg?'<button id="inGuide">Turistguiden 2026 · s. '+f.pg+' ↗</button>':'')+'<button id="shareFirm">Kopiér profillink</button></div></div>'
+ if(f.images.length>1)f.images.forEach((v,n)=>{let b=document.createElement('button');b.textContent='Foto '+(n+1);b.onclick=()=>profile.querySelector('#inside > .cover').outerHTML=tile(f,n);el('photos').append(b)})
  if(f.pg)el('inGuide').onclick=()=>{profile.close();readBook(2026);turn(Number(f.pg)-1)}
  el('shareFirm').onclick=async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent='Link kopieret'}catch{e.target.textContent='Kopiér adressen i browseren'}}
  if(!profile.open)profile.showModal();profile.scrollTop=0
