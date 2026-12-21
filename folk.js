@@ -8,7 +8,7 @@ Faldine Shoppen|5|Foder og rideudstyr|hest kæledyr dyr
 FK Odsherred / Vig Motion|7|Idræt og motion i lokalt fællesskab|sport løb træning
 Holm & Svendsen|1|Tømrer- og snedkerarbejde|tømrer træ byggeri
 Hønsinge Maskinstation|1|Maskinarbejde i lokalområdet|landbrug maskiner
-Kaffe & Ko|4|Kaffevogn med barista til fester og arrangementer|kaffe og ko kaffe co kaffebar café|kaffeogko.dk
+KAFFE & KO|4|KAFFE & KO serverer baristakaffe fra mobile kaffevogne til private fester, virksomheder, byfester, markeder og festivaler på hele Sjælland og til større arrangementer på Fyn. Du kan også møde os på vores faste pladser på Vig Tuskermarked, Rørvig Havn og i Sommerland Sjælland|kaffe og ko kaffebar café Martin Kusk|kaffeogko.dk|23247006
 Kaj Larsen VVS|1|VVS-arbejde i Nykøbing Sjælland|vand varme rør blikkenslager||||Nykøbing Sjælland
 Kelstrupgaard VVS & Ingeniør|1|VVS og teknisk rådgivning|vand varme rør blikkenslager
 Kulturhus Vig Bio|7|Film og kulturoplevelser i biografen|biograf børnefilm open air|vigbio.dk|59315246
@@ -47,13 +47,13 @@ const photos={8:['festival.jpg','sommer-under-traeerne.webp'],10:[1179,1180,1178
 const norm=s=>s.toLowerCase().replaceAll('æ','ae').replaceAll('ø','oe').replaceAll('å','aa').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
 const firms=data.split('\n').map((line,i)=>{
  const [name,c,desc,terms,url,phone,pg,city]=line.split('|'),place=city||'Vig',slug=norm(name).replaceAll(' ','-')
- return {i,name,c,desc,url,phone,pg,place,slug,images:photos[pg]||[],search:norm([name,place,labels[c],desc,terms].join(' ')),loc:encodeURIComponent(name+', '+place+', Danmark')}
+ return {i,name,c,desc,url,phone,pg,place,slug,images:slug==='kaffe-ko'?['medlemmer/kaffe-ko.svg']:photos[pg]||[],search:norm([name,place,labels[c],desc,terms].join(' ')),loc:encodeURIComponent(name+', '+place+', Danmark')}
 })
 for(let i=firms.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[firms[i],firms[j]]=[firms[j],firms[i]]}
 let cat=0,alpha=false,map=false
 const tile=(f,n=0)=>{
  let pic=f.images[n],a=f.name.split(/[ /-]+/).filter(w=>w!=='&').slice(0,3),initials=a.length===1?a[0].slice(0,2):a.map(w=>w[0]).join('')
- return '<span class="cover" style="--tile:'+(f.i%2?'var(--ink)':'var(--spring)')+';--type:'+(f.i%2?'var(--paper)':'var(--ink)')+'">'+(pic?'<img loading="lazy" alt="" class="'+(f.pg==20?'ce ce'+n:'')+'" src="'+(typeof pic==='number'?'medlemmer/'+pic+'.jpg':pic)+'">':'<b aria-hidden="true">'+initials.toUpperCase()+'</b>')+'</span>'
+ return '<span class="cover" style="--tile:'+(f.i%2?'var(--ink)':'var(--spring)')+';--type:'+(f.i%2?'var(--paper)':'var(--ink)')+'">'+(pic?'<img loading="lazy" alt="" class="'+(f.slug==='kaffe-ko'?'ko-logo':f.pg==20?'ce ce'+n:'')+'" src="'+(typeof pic==='number'?'medlemmer/'+pic+'.jpg':pic)+'">':'<b aria-hidden="true">'+initials.toUpperCase()+'</b>')+'</span>'
 }
 function show(f){
  if(!f)return
