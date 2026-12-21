@@ -27,6 +27,9 @@ section{padding:8vw 6%;border-top:1px solid;display:grid;grid-template-columns:3
 #profile .profile-meta{display:flex;align-items:center;gap:15px}
 #profile .profile-meta .member-logo{width:clamp(76px,22vw,110px);aspect-ratio:1;flex:none;border-radius:12px}
 #profile .profile-meta .member-logo img{width:var(--size);height:var(--size)}
+#profile .profile-meta.wide-logo{flex-wrap:wrap;justify-content:flex-start}
+#profile .wide-logo .member-logo{width:min(235px,100%);aspect-ratio:3}
+#profile .wide-logo .member-logo img{width:90%;height:90%}
 #profile #photos:empty{display:none}
 #profile #firmName{overflow-wrap:anywhere;hyphens:auto}
 #list .member-logo img{object-fit:contain;width:var(--size);height:var(--size);margin:auto}
@@ -261,4 +264,4 @@ function typeHero(line){
  timer=setTimeout(tick,380)
 }
 typeHero($('.together'))
-</script><script src="kalender.js"></script><script src="medlemslogoer.js"></script><script src="folk.js?v=26"></script></html>
+</script><script src="kalender.js"></script><script src="medlemslogoer.js?v=2"></script><script src="folk.js?v=27"></script></html>
