@@ -51,10 +51,11 @@ const firms=data.split('\n').map((line,i)=>{
 })
 for(let i=firms.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[firms[i],firms[j]]=[firms[j],firms[i]]}
 let cat=0,alpha=false,map=false
-function thumbnail(f){
+function thumbnail(f,full=false){
  const logo=window.vigLogos?.[f.slug]
  if(!logo)return tile({...f,images:[]})
- const [size, dark, src]=logo
+ const [size, dark, icon, wide]=logo
+ const src=full && typeof wide==='string' ? wide : icon
  return '<span class="cover member-logo'+(dark?' dark':'')+'" style="--size:'+size+'%"><img alt="" src="'+src+'"></span>'
 }
 const tile=(f,n=0)=>{
@@ -64,9 +65,9 @@ const tile=(f,n=0)=>{
 function show(f){
  if(!f)return
  const logo=window.vigLogos?.[f.slug] && f.slug!=='kaffe-ko'
- const banner=logo && !f.images.length ? thumbnail(f) : tile(f)
- const badge=logo && f.images.length ? thumbnail(f) : ''
- el('inside').innerHTML=banner+'<div class="info"><div id="photos"></div><div class="profile-meta">'+badge+'<small>'+labels[f.c]+' · '+f.place+'</small></div><h3 id="firmName">'+f.name+'</h3><p>'+f.desc+'.</p><div class="actions">'+(f.url?'<a target="_blank" rel="noopener" href="https://'+f.url+'">Hjemmeside ↗</a>':'')+(f.phone?'<a href="tel:+45'+f.phone+'">Ring '+f.phone.match(/../g).join(' ')+'</a>':'')+'<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+f.loc+'">Find på kort ↗</a>'+(f.pg?'<button id="inGuide">Turistguiden 2026 · s. '+f.pg+' ↗</button>':'')+'<button id="shareFirm">Kopiér profillink</button></div></div>'
+ const banner=logo && !f.images.length ? thumbnail(f,true) : tile(f)
+ const badge=logo && f.images.length ? thumbnail(f,true) : ''
+ el('inside').innerHTML=banner+'<div class="info"><div id="photos"></div><div class="profile-meta '+(logo && window.vigLogos[f.slug][3]?'wide-logo':'')+'">'+badge+'<small>'+labels[f.c]+' · '+f.place+'</small></div><h3 id="firmName">'+f.name+'</h3><p>'+f.desc+'.</p><div class="actions">'+(f.url?'<a target="_blank" rel="noopener" href="https://'+f.url+'">Hjemmeside ↗</a>':'')+(f.phone?'<a href="tel:+45'+f.phone+'">Ring '+f.phone.match(/../g).join(' ')+'</a>':'')+'<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+f.loc+'">Find på kort ↗</a>'+(f.pg?'<button id="inGuide">Turistguiden 2026 · s. '+f.pg+' ↗</button>':'')+'<button id="shareFirm">Kopiér profillink</button></div></div>'
  if(f.images.length>1)f.images.forEach((v,n)=>{let b=document.createElement('button');b.textContent='Foto '+(n+1);b.onclick=()=>profile.querySelector('#inside > .cover').outerHTML=tile(f,n);el('photos').append(b)})
  if(f.pg)el('inGuide').onclick=()=>{profile.close();readBook(2026);turn(Number(f.pg)-1)}
  el('shareFirm').onclick=async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent='Link kopieret'}catch{e.target.textContent='Kopiér adressen i browseren'}}
