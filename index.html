@@ -20,6 +20,11 @@ section{padding:8vw 6%;border-top:1px solid;display:grid;grid-template-columns:3
 @media(max-width:420px){.also{display:block;margin-left:0}.b main{min-height:900px}}
 @media(max-width:380px){section,footer{overflow-wrap:anywhere;overflow-x:clip}.pill{white-space:normal;gap:8px;padding:14px 15px}.b .intro h1{font-size:10vw}.b .intro p{font-size:16px}#benefits summary{font-size:18px}}@media(min-width:761px) and (max-width:950px){.b #art{clip-path:circle(22vw at 75% 65%)}}@media(min-width:951px){.b .intro h1{font-size:min(6.7vw,10.5vh)}} .summer{position:absolute;width:min(36.5vw,73vh);aspect-ratio:1;right:3%;top:51%;transform:translateY(-50%);border-radius:50%;overflow:hidden}.summer img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}.summer:hover img{transform:scale(1.05)}@media(max-width:760px){.summer{width:min(82vw,330px);top:auto;bottom:10%;right:50%;transform:translateX(50%)}}@media(prefers-reduced-motion:reduce){.summer:hover img{transform:none}}.cover:has(img.ko-logo){background:var(--paper)}.cover img.ko-logo{object-fit:contain}</style><link rel="stylesheet" href="folk.css?v=22">
 <style>
+#list .member-logo{background:white}
+#list .member-logo img{object-fit:contain;width:var(--size);height:var(--size);margin:auto}
+#list .member-logo.dark img{background:var(--text);border-radius:7px;padding:2px}
+</style>
+<style>
 @media(max-width:760px){
 .b main{display:flex;flex-direction:column;height:auto;min-height:0;padding:94px 6% 25px;gap:24px}
 .b main .intro,.b main .summer{position:static;transform:none;width:100%}
@@ -248,4 +253,4 @@ function typeHero(line){
  timer=setTimeout(tick,380)
 }
 typeHero($('.together'))
-</script><script src="kalender.js"></script><script src="folk.js?v=24"></script></html>
+</script><script src="kalender.js"></script><script src="medlemslogoer.js"></script><script src="folk.js?v=25"></script></html>
